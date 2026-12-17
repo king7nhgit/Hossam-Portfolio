@@ -3,9 +3,17 @@ My portfolio
 
 ## ملف أعمال حسام الخضر
 
-[زيارة الموقع](https://king7nhgit.github.io/Hossam-Portfolio/) · [English](https://king7nhgit.github.io/Hossam-Portfolio/?lang=en)
+![الواجهة الرئيسية لملف أعمال حسام الخضر](./preview.jpg)
+
+[تنزيل الموقع كاملًا](https://github.com/king7nhgit/Hossam-Portfolio/archive/refs/heads/main.zip) · [ملف المحتوى](./content.js) · [دليل البرامج](./files/Programs.pdf)
 
 صفحة واحدة للتدريب في الذكاء الاصطناعي وتطوير الويب، تعمل بالعربية والإنجليزية. افتح `index.html` مباشرة في متصفحك للمعاينة. لا تحتاج إلى تثبيت أي حزم.
+
+### النشر على GitHub Pages
+
+للنشر لأول مرة، افتح [إعدادات Pages](https://github.com/king7nhgit/Hossam-Portfolio/settings/pages) ثم اختر **Deploy from a branch** وحدّد فرع **main** ومجلد **/(root)** واضغط **Save**. يظهر رابط الموقع في صفحة الإعدادات بعد اكتمال النشر.
+
+بعد التفعيل، يمكنك مشاركة [النسخة العربية](https://king7nhgit.github.io/Hossam-Portfolio/?lang=ar) أو [النسخة الإنجليزية](https://king7nhgit.github.io/Hossam-Portfolio/?lang=en).
 
 ### تعديل المحتوى من GitHub
 
