@@ -56,6 +56,22 @@ function render(){
   root.dir=t("rtl","ltr");
   document.title=tr(profile.name)+" | "+tr(profile.role);
   $('meta[name=description]').content=tr(profile.intro);
+  let schema = $("#person");
+  if(!schema) {
+    schema=document.createElement("script");
+    schema.type="application/ld+json";
+    schema.id="person";
+    document.head.append(schema);
+  }
+  schema.textContent=JSON.stringify({
+    "@context":"https://schema.org","@type":"Person",
+    name:tr(profile.name),alternateName:profile.name[1-lang],
+    jobTitle:tr(profile.role),description:tr(profile.intro),
+    image:new URL("assets/hossam.jpg",document.baseURI).href,
+    telephone:profile.phone,email:profile.email,
+    sameAs:["https://www.instagram.com/"+profile.instagram+"/","https://github.com/"+profile.github,profile.facebook].filter(Boolean),
+    knowsLanguage:["ar","en"]
+  });
   const nav = {home:t("الرئيسية","Home"),programs:t("البرامج التدريبية","Programs"),work:t("أعمالي التدريبية","Workshops"),projects:t("مشاريعي","Projects"),about:t("نبذة عني","About")};
   const labels=Object.entries(nav).map(([id,v])=>`<a href="#${id}">${v}</a>`).join("");
   const training=t("استكشف البرامج","Explore programs"),website=t("اطلب موقعًا","Request a website");
@@ -185,7 +201,8 @@ function highlight(){
 function openDetail(html,kind){
   modal.className=kind;
   modal.innerHTML=`<button class="plain dismiss" aria-label="${t("إغلاق","Close")}">${ic("close")}</button>${html}`;
-  modal.showModal();
+  if(!modal.open) modal.showModal();
+  else $(".dismiss",modal).focus({preventScroll:true});
   modal.scrollTop=0;
 }
 function showProgram(k){
@@ -204,7 +221,7 @@ function showEvent(i){
     <div class="caption"><span class="accent">${tr(org)}</span><h2 id="detail-title">${tr(title)}</h2><p>${tr(desc)}</p>
     <a class="pdf" href="${wa(key==="online"?t("مرحبًا حسام، أودّ رابط الدورة المسجّلة «"+tr(title)+"».","Hi Hossam, could you share the link to “"+tr(title)+"”?"):t("مرحبًا حسام، نرغب في تنظيم تدريب مشابه لـ «"+tr(title)+"».","Hi Hossam, we’d like training similar to “"+tr(title)+"”."))}" ${link}>${ic("wa")}${key==="online"?t("اطلب رابط الدورة","Get the course link"):t("اطلب تدريبًا مشابهًا","Request similar training")}</a>
     ${group.length>1?`<div class="pager"><button data-event="${group[(pos+group.length-1)%group.length]}">${t("السابق","Previous")}</button><bdi>${pos+1} / ${group.length}</bdi><button data-event="${group[(pos+1)%group.length]}">${t("التالي","Next")}</button></div>`:""}</div>`,"event-detail");
-  modal.dataset.index=i;
+
 }
 function requestSite(){
   const types=[t("موقع تعريفي","Business website"),t("متجر إلكتروني","Online store"),t("منصّة تعليمية","Learning platform"),t("تطبيق ويب مخصّص","Custom web app"),t("أخرى","Other")];
